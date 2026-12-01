@@ -1,150 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-\<!DOCTYPE html>
+<title>Android Web OS</title>
 
-\<html lang="es"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {
+    box-sizing: border-box;
+}
 
-\<title>Android Web OS\</title>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #10152b;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+}
 
-\<style> \* {     box-sizing: border-box; }  body {     margin: 0;     font-family: Arial, sans-serif;     background: #10152b;     color: white;     height: 100vh;     overflow: hidden; }  .desktop {     height: 100vh;     padding: 20px;     background:         radial-gradient(circle at 20% 20%, #4b65b8, transparent 40%),         linear-gradient(135deg, #141b38, #302c70, #10152b); }  .status {     display: flex;     justify-content: space-between;     font-size: 14px;     margin-bottom: 30px; }  .icons {     display: grid;     grid-template-columns: repeat(3, 80px);     gap: 25px; }  .icon {     text-align: center;     cursor: pointer;     font-size: 14px;     user-select: none; }  .icon span {     display: block;     font-size: 38px;     margin-bottom: 8px; }  .window {     display: none;     position: absolute;     top: 8%;     left: 3%;     width: 94%;     height: 82%;     max-width: 900px;     background: #f5f5fa;     color: #222;     border-radius: 20px;     overflow: hidden;     box-shadow: 0 15px 50px #0008;     z-index: 10; }  .titlebar {     background: #dce1ff;     padding: 15px;     display: flex;     justify-content: space-between;     align-items: center;     font-weight: bold;     height: 58px; }  .close {     border: 0;     background: #ff6868;     color: white;     border-radius: 50%;     width: 28px;     height: 28px;     cursor: pointer; }  .content {     padding: 15px;     height: calc(100% - 58px);     overflow: auto; }  .files-content {     padding: 0;     height: calc(100% - 58px);     overflow: hidden; }  .files-content iframe {     width: 100%;     height: 100%;     border: 0;     display: block;     background: white; }  .open-external {     display: block;     padding: 12px;     text-align: center;     background: #dce1ff;     color: #222;     text-decoration: none;     font-weight: bold; }  button {     font-size: 16px;     padding: 10px;     border-radius: 10px;     border: 1px solid #ccc;     cursor: pointer; }  .taskbar {     position: absolute;     bottom: 0;     width: 100%;     height: 65px;     background: #10152bcc;     backdrop-filter: blur(20px);     display: flex;     justify-content: center;     align-items: center;     gap: 20px;     z-index: 20; }  .taskbar button {     background: #ffffff22;     color: white;     border: none; }  #cursor {     display: none;     position: absolute;     pointer-events: none;     font-size: 24px;     z-index: 9999; }  @media (min-width: 700px) {     .icons {         grid-template-columns: repeat(5, 90px);     }      .window {         left: 50%;         transform: translateX(-50%);         width: 80%;     } }  @media (max-width: 500px) {     .window {         top: 5%;         left: 2%;         width: 96%;         height: 85%;     }      .desktop {         padding: 15px;     } } \</style>
+.desktop {
+    height: 100vh;
+    padding: 20px;
+    background:
+        radial-gradient(circle at 20% 20%, #4b65b8, transparent 40%),
+        linear-gradient(135deg, #141b38, #302c70, #10152b);
+}
 
-\</head>
+.status {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
 
-\<body>
+.icons {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    gap: 25px;
+}
 
-\<div class="desktop">
+.icon {
+    text-align: center;
+    cursor: pointer;
+    font-size: 14px;
+    user-select: none;
+}
 
-```
-<div class="status">
-    <span>Android Web OS</span>
-    <span id="clock"></span>
-</div>
+.icon span {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 8px;
+}
 
-<div class="icons">
+.window {
+    display: none;
+    position: absolute;
+    top: 8%;
+    left: 3%;
+    width: 94%;
+    height: 82%;
+    max-width: 900px;
+    background: #f5f5fa;
+    color: #222;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px #0008;
+    z-index: 10;
+}
 
-    <div class="icon" onclick="openWindow('files')">
-        <span>📁</span>
-        Archivos
+.titlebar {
+    background: #dce1ff;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    height: 58px;
+}
+
+.close {
+    border: 0;
+    background: #ff6868;
+    color: white;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+}
+
+.content {
+    padding: 15px;
+    height: calc(100% - 58px);
+    overflow: auto;
+}
+
+/* VENTANA DE ARCHIVOS */
+
+.files-content {
+    padding: 0;
+    height: calc(100% - 58px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.files-content iframe {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border: 0;
+    display: block;
+    background: white;
+}
+
+.open-external {
+    display: block;
+    padding: 12px;
+    text-align: center;
+    background: #dce1ff;
+    color: #222;
+    text-decoration: none;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+button {
+    font-size: 16px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.taskbar {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 65px;
+    background: #10152bcc;
+    backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    z-index: 20;
+}
+
+.taskbar button {
+    background: #ffffff22;
+    color: white;
+    border: none;
+}
+
+#cursor {
+    display: none;
+    position: absolute;
+    pointer-events: none;
+    font-size: 24px;
+    z-index: 9999;
+}
+
+@media (min-width: 700px) {
+    .icons {
+        grid-template-columns: repeat(5, 90px);
+    }
+
+    .window {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+    }
+}
+
+@media (max-width: 500px) {
+    .window {
+        top: 5%;
+        left: 2%;
+        width: 96%;
+        height: 85%;
+    }
+
+    .desktop {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="desktop">
+
+    <div class="status">
+        <span>Android Web OS</span>
+        <span id="clock"></span>
     </div>
 
-    <div class="icon" onclick="openWindow('settings')">
-        <span>⚙️</span>
-        Ajustes
+    <div class="icons">
+
+        <div class="icon" onclick="openWindow('files')">
+            <span>📁</span>
+            Archivos
+        </div>
+
+        <div class="icon" onclick="openWindow('settings')">
+            <span>⚙️</span>
+            Ajustes
+        </div>
+
+        <div class="icon" onclick="openWindow('about')">
+            <span>📱</span>
+            Sistema
+        </div>
+
+        <div class="icon" onclick="toggleCursor()">
+            <span>🖱️</span>
+            Cursor
+        </div>
+
     </div>
 
-    <div class="icon" onclick="openWindow('about')">
-        <span>📱</span>
-        Sistema
+</div>
+
+<!-- VENTANA DE ARCHIVOS -->
+
+<div class="window" id="files">
+
+    <div class="titlebar">
+        <span>📁 Mis archivos</span>
+        <button class="close" onclick="closeWindow('files')">×</button>
     </div>
 
-    <div class="icon" onclick="toggleCursor()">
-        <span>🖱️</span>
-        Cursor
+    <div class="files-content">
+
+        <iframe
+            src="https://subir-carpetas-android.onrender.com/"
+            title="Mis archivos Cloudinary"
+            allow="camera; microphone">
+        </iframe>
+
+        <a
+            class="open-external"
+            href="https://subir-carpetas-android.onrender.com/"
+            target="_blank"
+            rel="noopener">
+            Abrir Mis archivos en otra pestaña
+        </a>
+
     </div>
 
 </div>
-```
 
-\</div>
+<!-- AJUSTES -->
 
-\<!-- ARCHIVOS CON CLOUDINARY -->
+<div class="window" id="settings">
 
-\<div class="window" id="files">
+    <div class="titlebar">
+        <span>⚙️ Ajustes</span>
+        <button class="close" onclick="closeWindow('settings')">×</button>
+    </div>
 
-```
-<div class="titlebar">
-    <span>📁 Mis archivos</span>
-    <button class="close" onclick="closeWindow('files')">×</button>
-</div>
+    <div class="content">
 
-<div class="files-content">
+        <h3>Configuración del sistema</h3>
 
-    <iframe
-        src="https://subir-carpetas-android.onrender.com/"
-        title="Mis archivos Cloudinary"
-        allow="camera; microphone">
-    </iframe>
+        <p>Nombre: Android Web OS</p>
 
-    <a
-        class="open-external"
-        href="https://subir-carpetas-android.onrender.com/"
-        target="_blank"
-        rel="noopener">
-        Abrir Mis archivos en otra pestaña
-    </a>
+        <p>Versión: 1.0</p>
+
+        <button onclick="toggleCursor()">
+            Activar o desactivar cursor
+        </button>
+
+    </div>
 
 </div>
-```
 
-\</div>
+<!-- INFORMACIÓN DEL SISTEMA -->
 
-\<!-- AJUSTES -->
+<div class="window" id="about">
 
-\<div class="window" id="settings">
+    <div class="titlebar">
+        <span>📱 Sistema</span>
+        <button class="close" onclick="closeWindow('about')">×</button>
+    </div>
 
-```
-<div class="titlebar">
-    <span>⚙️ Ajustes</span>
-    <button class="close" onclick="closeWindow('settings')">×</button>
-</div>
+    <div class="content">
 
-<div class="content">
+        <h2>Android Web OS</h2>
 
-    <h3>Configuración del sistema</h3>
+        <p>Un escritorio Android que funciona en el navegador.</p>
 
-    <p>Nombre: Android Web OS</p>
+        <p>Versión 1.0</p>
 
-    <p>Versión: 1.0</p>
+        <p>Aplicación de archivos conectada a Cloudinary.</p>
 
-    <button onclick="toggleCursor()">
-        Activar o desactivar cursor
-    </button>
+    </div>
 
 </div>
-```
 
-\</div>
+<div id="cursor">➤</div>
 
-\<!-- INFORMACIÓN DEL SISTEMA -->
+<!-- BARRA INFERIOR -->
 
-\<div class="window" id="about">
+<div class="taskbar">
 
-```
-<div class="titlebar">
-    <span>📱 Sistema</span>
-    <button class="close" onclick="closeWindow('about')">×</button>
-</div>
+    <button onclick="closeAll()">Inicio</button>
 
-<div class="content">
+    <button onclick="openWindow('files')">📁</button>
 
-    <h2>Android Web OS</h2>
-
-    <p>Un escritorio Android que funciona en el navegador.</p>
-
-    <p>Versión 1.0</p>
-
-    <p>Aplicación de archivos conectada a Cloudinary.</p>
+    <button onclick="openWindow('settings')">⚙️</button>
 
 </div>
-```
 
-\</div>
+<script>
+let cursorEnabled = false;
 
-\<div id="cursor">➤\</div>
+function openWindow(id) {
+    closeAll();
+    document.getElementById(id).style.display = "block";
+}
 
-\<!-- BARRA INFERIOR -->
+function closeWindow(id) {
+    document.getElementById(id).style.display = "none";
+}
 
-\<div class="taskbar">
+function closeAll() {
+    document.querySelectorAll(".window").forEach(function(window) {
+        window.style.display = "none";
+    });
+}
 
-```
-<button onclick="closeAll()">Inicio</button>
+function toggleCursor() {
+    cursorEnabled = !cursorEnabled;
 
-<button onclick="openWindow('files')">📁</button>
+    document.getElementById("cursor").style.display =
+        cursorEnabled ? "block" : "none";
+}
 
-<button onclick="openWindow('settings')">⚙️</button>
-```
+document.addEventListener("pointermove", function(event) {
+    if (!cursorEnabled) return;
 
-\</div>
+    const cursor = document.getElementById("cursor");
 
-\<script>  let cursorEnabled = false;  function openWindow(id) {     closeAll();     document.getElementById(id).style.display = "block"; }  function closeWindow(id) {     document.getElementById(id).style.display = "none"; }  function closeAll() {     document.querySelectorAll(".window").forEach(function(window) {         window\.style.display = "none";     }); }  function toggleCursor() {     cursorEnabled = !cursorEnabled;      document.getElementById("cursor").style.display =         cursorEnabled ? "block" : "none"; }  document.addEventListener("pointermove", function(event) {      if (!cursorEnabled) return;      const cursor = document.getElementById("cursor");      cursor.style.left = event.clientX + "px";     cursor.style.top = event.clientY + "px";  });  function updateClock() {     document.getElementById("clock").textContent =         new Date().toLocaleTimeString(             "es-ES",             {                 hour: "2-digit",                 minute: "2-digit"             }         ); }  setInterval(updateClock, 1000);  updateClock();  \</script>
+    cursor.style.left = event.clientX + "px";
+    cursor.style.top = event.clientY + "px";
+});
 
-\</body> \</html>
+function updateClock() {
+    document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString("es-ES", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
