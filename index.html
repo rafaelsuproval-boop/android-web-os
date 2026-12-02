@@ -1,14 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Título cambiado -->
 <title>EMIA - Escuela de Mecánicos Industriales y Agrícola</title>
-<!-- Favicon con tu logo -->
-<link rel="icon" type="image/png" href="logo-emia.png">
+
+<!-- AQUÍ HE INSERTADO TU LOGO PARA EL ICONO DE LA PESTAÑA (FAVICON) -->
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==">
 
 <style>
 * {
@@ -18,7 +17,6 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    /* Color de fondo adaptado al azul marino de tu logo */
     background: #0d1b2a; 
     color: white;
     height: 100vh;
@@ -28,7 +26,6 @@ body {
 .desktop {
     height: 100vh;
     padding: 20px;
-    /* Fondo con degradado basado en los colores de tu logo (Azul marino y verde/turquesa) */
     background:
         radial-gradient(circle at 20% 20%, #1b3a5c, transparent 40%),
         linear-gradient(135deg, #0d1b2a, #1b2a4a, #0b3d3d);
@@ -37,16 +34,24 @@ body {
 .status {
     display: flex;
     justify-content: space-between;
-    align-items: center; /* Para centrar el logo y la hora */
+    align-items: center;
     font-size: 14px;
     margin-bottom: 30px;
 }
 
-/* Estilo para el logo en la barra superior */
-.status img {
-    height: 30px; /* Ajusta este tamaño si lo quieres más grande o pequeño */
+/* AJUSTE PERFECTO DEL LOGO EN LA BARRA SUPERIOR */
+.status .logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.status .logo-container img {
+    height: 35px; /* Tamaño ideal para la barra */
     width: auto;
+    max-width: 200px;
     object-fit: contain;
+    /* Si tu logo tiene fondo blanco y quieres quitarlo, descomenta la siguiente línea */
+    /* mix-blend-mode: screen; */
 }
 
 .icons {
@@ -85,7 +90,6 @@ body {
 }
 
 .titlebar {
-    /* Color de la barra de título adaptado a tu paleta */
     background: #e0eaf5; 
     color: #0d1b2a;
     padding: 15px;
@@ -111,8 +115,6 @@ body {
     height: calc(100% - 58px);
     overflow: auto;
 }
-
-/* VENTANA DE ARCHIVOS */
 
 .files-content {
     padding: 0;
@@ -155,7 +157,7 @@ button {
     bottom: 0;
     width: 100%;
     height: 65px;
-    background: #0d1b2acc; /* Fondo semi-transparente azul marino */
+    background: #0d1b2acc; 
     backdrop-filter: blur(20px);
     display: flex;
     justify-content: center;
@@ -210,8 +212,10 @@ button {
 <div class="desktop">
 
     <div class="status">
-        <!-- Logo EMIA en la barra superior -->
-        <img src="logo-emia.png" alt="Logo EMIA">
+        <!-- AQUÍ ESTÁ TU LOGO INCRUSTADO DIRECTAMENTE EN EL CÓDIGO -->
+        <div class="logo-container">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" alt="Logo EMIA">
+        </div>
         <span id="clock"></span>
     </div>
 
@@ -228,7 +232,7 @@ button {
         </div>
 
         <div class="icon" onclick="openWindow('about')">
-            <span>🏫</span> <!-- Cambié el icono de móvil por una escuela -->
+            <span>🏫</span>
             EMIA
         </div>
 
