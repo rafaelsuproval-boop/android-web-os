@@ -7,7 +7,6 @@
 
 <title>EMIA - Escuela de Mecánicos Industriales y Agrícola</title>
 
-<!-- Icono de la pestaña (usa tu archivo logo-emia.png) -->
 <link rel="icon" type="image/png" href="logo-emia.png">
 
 <style>
@@ -40,14 +39,13 @@ body {
     margin-bottom: 30px;
 }
 
-/* Ajuste del logo en la barra superior */
 .status .logo-container {
     display: flex;
     align-items: center;
 }
 
 .status .logo-container img {
-    height: 35px; /* Tamaño ideal para la barra */
+    height: 35px;
     width: auto;
     max-width: 200px;
     object-fit: contain;
@@ -56,7 +54,7 @@ body {
 .icons {
     display: grid;
     grid-template-columns: repeat(3, 80px);
-    gap: 25px;
+    gap: 20px;
 }
 
 .icon {
@@ -86,6 +84,7 @@ body {
     overflow: hidden;
     box-shadow: 0 15px 50px #0008;
     z-index: 10;
+    flex-direction: column;
 }
 
 .titlebar {
@@ -97,6 +96,7 @@ body {
     align-items: center;
     font-weight: bold;
     height: 58px;
+    flex-shrink: 0;
 }
 
 .close {
@@ -113,6 +113,71 @@ body {
     padding: 15px;
     height: calc(100% - 58px);
     overflow: auto;
+    flex: 1;
+}
+
+/* ESTILOS PARA EL NAVEGADOR */
+.browser-toolbar {
+    display: flex;
+    padding: 10px;
+    background: #ccc;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.browser-toolbar input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+}
+
+.browser-toolbar button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #0d1b2a;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.browser-toolbar button:hover {
+    background: #1b3a5c;
+}
+
+/* ESTILOS PARA EL CALENDARIO */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+
+.calendar-day {
+    padding: 15px 5px;
+    border-radius: 8px;
+    background: #e0eaf5;
+    color: #0d1b2a;
+    font-weight: bold;
+}
+
+.calendar-day.header {
+    background: transparent;
+    color: #666;
+    font-weight: normal;
+}
+
+.calendar-day.today {
+    background: #0d1b2a;
+    color: #fff;
+    border: 2px solid #009977;
+}
+
+.calendar-day.empty {
+    background: transparent;
 }
 
 .files-content {
@@ -169,6 +234,7 @@ button {
     background: #ffffff22;
     color: white;
     border: none;
+    padding: 10px 15px;
 }
 
 #cursor {
@@ -211,7 +277,6 @@ button {
 <div class="desktop">
 
     <div class="status">
-        <!-- Aquí se carga tu logo desde el archivo -->
         <div class="logo-container">
             <img src="logo-emia.png" alt="Logo EMIA">
         </div>
@@ -223,6 +288,18 @@ button {
         <div class="icon" onclick="openWindow('files')">
             <span>📁</span>
             Archivos
+        </div>
+
+        <!-- NUEVO ICONO DE NAVEGADOR -->
+        <div class="icon" onclick="openWindow('browser')">
+            <span>🌐</span>
+            Navegador
+        </div>
+
+        <!-- NUEVO ICONO DE CALENDARIO -->
+        <div class="icon" onclick="openWindow('calendar')">
+            <span>📅</span>
+            Calendario
         </div>
 
         <div class="icon" onclick="openWindow('settings')">
@@ -245,95 +322,82 @@ button {
 </div>
 
 <!-- VENTANA DE ARCHIVOS -->
-
 <div class="window" id="files">
-
     <div class="titlebar">
         <span>📁 Mis archivos</span>
         <button class="close" onclick="closeWindow('files')">×</button>
     </div>
-
     <div class="files-content">
-
-        <iframe
-            src="https://subir-carpetas-android.onrender.com/"
-            title="Mis archivos Cloudinary"
-            allow="camera; microphone">
-        </iframe>
-
-        <a
-            class="open-external"
-            href="https://subir-carpetas-android.onrender.com/"
-            target="_blank"
-            rel="noopener">
-            Abrir Mis archivos en otra pestaña
-        </a>
-
+        <iframe src="https://subir-carpetas-android.onrender.com/" title="Mis archivos Cloudinary" allow="camera; microphone"></iframe>
+        <a class="open-external" href="https://subir-carpetas-android.onrender.com/" target="_blank" rel="noopener">Abrir Mis archivos en otra pestaña</a>
     </div>
-
 </div>
 
-<!-- AJUSTES -->
+<!-- NUEVA VENTANA DE NAVEGADOR -->
+<div class="window" id="browser">
+    <div class="titlebar">
+        <span>🌐 Navegador EMIA</span>
+        <button class="close" onclick="closeWindow('browser')">×</button>
+    </div>
+    <div class="browser-toolbar">
+        <input type="text" id="urlInput" placeholder="Busca en Google o escribe una URL..." onkeypress="handleUrlEnter(event)">
+        <button onclick="loadUrl()">Ir</button>
+    </div>
+    <iframe id="browserFrame" src="https://www.bing.com" style="width: 100%; flex: 1; border: 0; background: white;"></iframe>
+</div>
 
+<!-- NUEVA VENTANA DE CALENDARIO -->
+<div class="window" id="calendar">
+    <div class="titlebar">
+        <span>📅 Calendario EMIA</span>
+        <button class="close" onclick="closeWindow('calendar')">×</button>
+    </div>
+    <div class="content">
+        <h2 id="calendarMonth" style="text-align: center; text-transform: capitalize;"></h2>
+        <div class="calendar-grid" id="calendarGrid">
+            <!-- El JavaScript generará los días aquí -->
+        </div>
+    </div>
+</div>
+
+<!-- VENTANA DE AJUSTES -->
 <div class="window" id="settings">
-
     <div class="titlebar">
         <span>⚙️ Ajustes</span>
         <button class="close" onclick="closeWindow('settings')">×</button>
     </div>
-
     <div class="content">
-
         <h3>Configuración del sistema</h3>
-
         <p><strong>Institución:</strong> Escuela de Mecánicos Industriales y Agrícola</p>
         <p><strong>Sistema:</strong> EMIA OS</p>
-        <p><strong>Versión:</strong> 1.0</p>
-
-        <button onclick="toggleCursor()">
-            Activar o desactivar cursor
-        </button>
-
+        <p><strong>Versión:</strong> 1.1</p>
+        <button onclick="toggleCursor()">Activar o desactivar cursor</button>
     </div>
-
 </div>
 
-<!-- INFORMACIÓN DEL SISTEMA -->
-
+<!-- VENTANA ACERCA DE -->
 <div class="window" id="about">
-
     <div class="titlebar">
         <span>🏫 Acerca de EMIA</span>
         <button class="close" onclick="closeWindow('about')">×</button>
     </div>
-
     <div class="content">
-
         <h2>EMIA</h2>
         <p><strong>Escuela de Mecánicos Industriales y Agrícola</strong></p>
-
-        <p>Bienvenido al sistema operativo web oficial de la institución. Un entorno de escritorio diseñado para gestionar tus archivos y recursos de manera sencilla directamente desde el navegador.</p>
-
-        <p><strong>Versión:</strong> 1.0</p>
-
-        <p><strong>Servicios:</strong> Gestor de archivos conectado a Cloudinary.</p>
-
+        <p>Bienvenido al sistema operativo web oficial de la institución.</p>
+        <p><strong>Versión:</strong> 1.1</p>
     </div>
-
 </div>
 
 <div id="cursor">➤</div>
 
 <!-- BARRA INFERIOR -->
-
 <div class="taskbar">
-
     <button onclick="closeAll()">Inicio</button>
-
     <button onclick="openWindow('files')">📁</button>
-
+    <button onclick="openWindow('browser')">🌐</button>
+    <button onclick="openWindow('calendar')">📅</button>
     <button onclick="openWindow('settings')">⚙️</button>
-
 </div>
 
 <script>
@@ -341,7 +405,10 @@ let cursorEnabled = false;
 
 function openWindow(id) {
     closeAll();
-    document.getElementById(id).style.display = "block";
+    document.getElementById(id).style.display = "flex"; // Cambiado a flex para las nuevas ventanas
+    if (id === 'calendar') {
+        renderCalendar(); // Dibuja el calendario al abrirlo
+    }
 }
 
 function closeWindow(id) {
@@ -356,30 +423,89 @@ function closeAll() {
 
 function toggleCursor() {
     cursorEnabled = !cursorEnabled;
-
-    document.getElementById("cursor").style.display =
-        cursorEnabled ? "block" : "none";
+    document.getElementById("cursor").style.display = cursorEnabled ? "block" : "none";
 }
 
 document.addEventListener("pointermove", function(event) {
     if (!cursorEnabled) return;
-
     const cursor = document.getElementById("cursor");
-
     cursor.style.left = event.clientX + "px";
     cursor.style.top = event.clientY + "px";
 });
 
 function updateClock() {
-    document.getElementById("clock").textContent =
-        new Date().toLocaleTimeString("es-ES", {
-            hour: "2-digit",
-            minute: "2-digit"
-        });
+    document.getElementById("clock").textContent = new Date().toLocaleTimeString("es-ES", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
 }
-
 setInterval(updateClock, 1000);
 updateClock();
+
+// --- LÓGICA DEL NAVEGADOR ---
+function loadUrl() {
+    let input = document.getElementById("urlInput").value.trim();
+    const frame = document.getElementById("browserFrame");
+    
+    if (input !== "") {
+        // Si no tiene http, busca en Bing (Google bloquea las iframes)
+        if (!input.startsWith("http://") && !input.startsWith("https://")) {
+            input = "https://www.bing.com/search?q=" + encodeURIComponent(input);
+        }
+        frame.src = input;
+    }
+}
+
+function handleUrlEnter(event) {
+    if (event.key === "Enter") {
+        loadUrl();
+    }
+}
+
+// --- LÓGICA DEL CALENDARIO ---
+function renderCalendar() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const today = now.getDate();
+    
+    // Nombres en español
+    const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    document.getElementById("calendarMonth").textContent = `${monthNames[month]} ${year}`;
+    
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    
+    const grid = document.getElementById("calendarGrid");
+    grid.innerHTML = "";
+    
+    // Días de la semana
+    const days = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+    days.forEach(day => {
+        const div = document.createElement("div");
+        div.className = "calendar-day header";
+        div.textContent = day;
+        grid.appendChild(div);
+    });
+    
+    // Espacios vacíos antes del primer día
+    for (let i = 0; i < firstDay; i++) {
+        const div = document.createElement("div");
+        div.className = "calendar-day empty";
+        grid.appendChild(div);
+    }
+    
+    // Días del mes
+    for (let i = 1; i <= daysInMonth; i++) {
+        const div = document.createElement("div");
+        div.className = "calendar-day";
+        div.textContent = i;
+        if (i === today) {
+            div.classList.add("today");
+        }
+        grid.appendChild(div);
+    }
+}
 </script>
 
 </body>
