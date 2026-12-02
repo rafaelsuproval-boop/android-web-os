@@ -1,10 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Android Web OS</title>
+<!-- Título cambiado -->
+<title>EMIA - Escuela de Mecánicos Industriales y Agrícola</title>
+<!-- Favicon con tu logo -->
+<link rel="icon" type="image/png" href="logo-emia.png">
 
 <style>
 * {
@@ -14,7 +18,8 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #10152b;
+    /* Color de fondo adaptado al azul marino de tu logo */
+    background: #0d1b2a; 
     color: white;
     height: 100vh;
     overflow: hidden;
@@ -23,16 +28,25 @@ body {
 .desktop {
     height: 100vh;
     padding: 20px;
+    /* Fondo con degradado basado en los colores de tu logo (Azul marino y verde/turquesa) */
     background:
-        radial-gradient(circle at 20% 20%, #4b65b8, transparent 40%),
-        linear-gradient(135deg, #141b38, #302c70, #10152b);
+        radial-gradient(circle at 20% 20%, #1b3a5c, transparent 40%),
+        linear-gradient(135deg, #0d1b2a, #1b2a4a, #0b3d3d);
 }
 
 .status {
     display: flex;
     justify-content: space-between;
+    align-items: center; /* Para centrar el logo y la hora */
     font-size: 14px;
     margin-bottom: 30px;
+}
+
+/* Estilo para el logo en la barra superior */
+.status img {
+    height: 30px; /* Ajusta este tamaño si lo quieres más grande o pequeño */
+    width: auto;
+    object-fit: contain;
 }
 
 .icons {
@@ -71,7 +85,9 @@ body {
 }
 
 .titlebar {
-    background: #dce1ff;
+    /* Color de la barra de título adaptado a tu paleta */
+    background: #e0eaf5; 
+    color: #0d1b2a;
     padding: 15px;
     display: flex;
     justify-content: space-between;
@@ -119,8 +135,8 @@ body {
     display: block;
     padding: 12px;
     text-align: center;
-    background: #dce1ff;
-    color: #222;
+    background: #e0eaf5;
+    color: #0d1b2a;
     text-decoration: none;
     font-weight: bold;
     flex-shrink: 0;
@@ -139,7 +155,7 @@ button {
     bottom: 0;
     width: 100%;
     height: 65px;
-    background: #10152bcc;
+    background: #0d1b2acc; /* Fondo semi-transparente azul marino */
     backdrop-filter: blur(20px);
     display: flex;
     justify-content: center;
@@ -194,7 +210,8 @@ button {
 <div class="desktop">
 
     <div class="status">
-        <span>Android Web OS</span>
+        <!-- Logo EMIA en la barra superior -->
+        <img src="logo-emia.png" alt="Logo EMIA">
         <span id="clock"></span>
     </div>
 
@@ -211,8 +228,8 @@ button {
         </div>
 
         <div class="icon" onclick="openWindow('about')">
-            <span>📱</span>
-            Sistema
+            <span>🏫</span> <!-- Cambié el icono de móvil por una escuela -->
+            EMIA
         </div>
 
         <div class="icon" onclick="toggleCursor()">
@@ -266,9 +283,9 @@ button {
 
         <h3>Configuración del sistema</h3>
 
-        <p>Nombre: Android Web OS</p>
-
-        <p>Versión: 1.0</p>
+        <p><strong>Institución:</strong> Escuela de Mecánicos Industriales y Agrícola</p>
+        <p><strong>Sistema:</strong> EMIA OS</p>
+        <p><strong>Versión:</strong> 1.0</p>
 
         <button onclick="toggleCursor()">
             Activar o desactivar cursor
@@ -283,19 +300,20 @@ button {
 <div class="window" id="about">
 
     <div class="titlebar">
-        <span>📱 Sistema</span>
+        <span>🏫 Acerca de EMIA</span>
         <button class="close" onclick="closeWindow('about')">×</button>
     </div>
 
     <div class="content">
 
-        <h2>Android Web OS</h2>
+        <h2>EMIA</h2>
+        <p><strong>Escuela de Mecánicos Industriales y Agrícola</strong></p>
 
-        <p>Un escritorio Android que funciona en el navegador.</p>
+        <p>Bienvenido al sistema operativo web oficial de la institución. Un entorno de escritorio diseñado para gestionar tus archivos y recursos de manera sencilla directamente desde el navegador.</p>
 
-        <p>Versión 1.0</p>
+        <p><strong>Versión:</strong> 1.0</p>
 
-        <p>Aplicación de archivos conectada a Cloudinary.</p>
+        <p><strong>Servicios:</strong> Gestor de archivos conectado a Cloudinary.</p>
 
     </div>
 
